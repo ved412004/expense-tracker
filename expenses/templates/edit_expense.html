@@ -1,0 +1,8 @@
+<h2>Edit Expense</h2>
+<form method="post">
+    {% csrf_token %}
+    Category: <input name="category" value="{{ expense.category }}"><br>
+    Amount: <input name="amount" value="{{ expense.amount }}"><br>
+    Comments: <input name="comments" value="{{ expense.comments }}"><br>
+    <button type="submit">Update</button>
+</form>

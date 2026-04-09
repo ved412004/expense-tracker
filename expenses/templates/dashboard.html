@@ -1,0 +1,46 @@
+<h2>Expenses</h2>
+<a href="/add/">Add Expense</a>
+<a href="/logout/">Logout</a>
+
+<table border="1">
+<tr>
+    <th>Category</th>
+    <th>Amount</th>
+    <th>Created</th>
+    <th>Updated</th>
+    <th>Comments</th>
+    <th>Actions</th>
+</tr>
+
+{% for e in expenses %}
+<tr>
+    <td>{{ e.category }}</td>
+    <td>{{ e.amount }}</td>
+    <td>{{ e.created_at }}</td>
+    <td>{{ e.updated_at }}</td>
+    <td>{{ e.comments }}</td>
+    <td>
+        <a href="/edit/{{ e.id }}">Edit</a>
+        <a href="/delete/{{ e.id }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- Pie Chart -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<canvas id="pieChart"></canvas>
+
+<script>
+const data = JSON.parse('{{ category_data|safe|escapejs }}');
+const labels = data.map(d => d.category);
+const values = data.map(d => d.total);
+
+new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: {
+        labels: labels,
+        datasets: [{ data: values }]
+    }
+});
+</script>

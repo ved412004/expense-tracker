@@ -1,0 +1,8 @@
+<h2>Add Expense</h2>
+<form method="post">
+    {% csrf_token %}
+    Category: <input name="category"><br>
+    Amount: <input name="amount"><br>
+    Comments: <input name="comments"><br>
+    <button type="submit">Add</button>
+</form>
